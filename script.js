@@ -32,68 +32,37 @@ function toast(msg) {
 }
 
 /* ---------- Dados iniciais (só na primeira vez) ---------- */
+// disciplinas do 2º semestre (substituem as do 1º)
+function newSubjects() {
+  const d = (id, name, color) => ({ id, semester: 's2', name, color, components: [] });
+  return [
+    d('d-pes', 'Processos Estocásticos e Simulação', '#6366f1'),
+    d('d-emp4', 'Empreendedorismo IV', '#f43f5e'),
+    d('d-proj2', 'Projeto', '#a855f7'),
+    d('d-tdd', 'Tomada de Decisão Apoiada em Dados', '#14b8a6'),
+    d('d-gpd', 'Gestão de Pessoas na Era Digital', '#f59e0b'),
+    d('d-expl', 'Explicação', '#0ea5e9')
+  ];
+}
+
 function seedState() {
-  const s1 = (id, name, color, components = []) => ({ id, semester: 's1', name, color, components });
   return {
     version: 1,
     updatedAt: 0, // 0 = nunca alterado (dados iniciais)
-    currentSemester: 's1',
+    currentSemester: 's2',
+    subjectsV2: true, // disciplinas do 2º semestre já aplicadas
     theme: null, // null = segue o sistema; 'light' | 'dark' = escolha manual
     semesters: {
       s1: { name: '1º Semestre', start: '2026-09-01', end: '2027-01-30' },
       s2: { name: '2º Semestre', start: '2027-02-01', end: '2027-06-26' }
     },
-    disciplines: [
-      s1('d-mc', 'Matemática Computacional', '#6366f1', [
-        { id: 'c-mc-t1', name: 'Teste 1', weight: 35 },
-        { id: 'c-mc-t2', name: 'Teste 2', weight: 35 }, // feito na data do 1.º exame
-        { id: 'c-mc-tp', name: 'Trabalho prático', weight: 20 },
-        { id: 'c-mc-ex', name: 'Exercícios (Moodle e/ou aula)', weight: 10 }
-      ]),
-      s1('d-om', 'Otimização Matemática', '#14b8a6', [
-        { id: 'c-om-ti', name: 'Teste intercalar', weight: 25 },
-        { id: 'c-om-py', name: 'Trabalho com Python', weight: 25 },
-        { id: 'c-om-tf', name: 'Teste final', weight: 50 }
-      ]),
-      s1('d-proj', 'Projeto', '#a855f7', [
-        { id: 'c-proj-doc', name: 'Entrega final · documento', weight: 60 },
-        { id: 'c-proj-disc', name: 'Discussão e apresentação individual', weight: 20 },
-        { id: 'c-proj-ap1', name: 'Apresentação 1', weight: 5 },
-        { id: 'c-proj-ap2', name: 'Apresentação 2', weight: 5 },
-        { id: 'c-proj-ap3', name: 'Apresentação 3', weight: 5 },
-        { id: 'c-proj-ap4', name: 'Apresentação 4', weight: 5 }
-      ]),
-      s1('d-tes', 'Tecnologia, Economia e Sociedade', '#f59e0b', [
-        { id: 'c-tes-d1', name: 'Debate 1', weight: 15 },
-        { id: 'c-tes-d2', name: 'Debate 2', weight: 15 },
-        { id: 'c-tes-d3', name: 'Debate 3', weight: 15 },
-        { id: 'c-tes-part', name: 'Participação (aula e debates)', weight: 5 },
-        { id: 'c-tes-tf', name: 'Teste final', weight: 50 }
-      ]),
-      s1('d-emp3', 'Empreendedorismo III', '#f43f5e', [
-        { id: 'c-emp-e1', name: 'Entrega 1', weight: 40 },
-        { id: 'c-emp-e2', name: 'Entrega 2', weight: 40 },
-        { id: 'c-emp-af', name: 'Apresentação final', weight: 20 }
-      ])
-    ],
+    disciplines: newSubjects(),
     grades: [],
-    events: [
-      { id: 'e-tes-trabalho', title: 'Trabalho', date: '2026-10-23', time: '14:00', disciplineId: 'd-tes', type: 'tarefa' },
-      { id: 'e-om-teste', title: 'Teste', date: '2026-10-29', time: '09:30', disciplineId: 'd-om', type: 'teste' },
-      { id: 'e-mc-teste', title: 'Teste', date: '2026-11-05', time: '09:30', disciplineId: 'd-mc', type: 'teste' },
-      { id: 'e-emp-e1', title: 'Entrega 1 (data a confirmar)', date: '2026-11-08', time: '', disciplineId: 'd-emp3', type: 'tarefa' },
-      { id: 'e-emp-e2', title: 'Entrega 2 (data a confirmar)', date: '2026-12-13', time: '', disciplineId: 'd-emp3', type: 'tarefa' },
-      { id: 'e-proj-exame', title: 'Exame', date: '2027-01-11', time: '', disciplineId: 'd-proj', type: 'teste' }
-    ],
+    events: [],
     tasks: [],
     links: [],
     // horário semanal (day: 1 = segunda … 7 = domingo)
     schedule: [
-      { id: 'h-proj-ter', day: 2, start: '14:00', end: '17:00', disciplineId: 'd-proj' },
-      { id: 'h-mc-qui', day: 4, start: '09:30', end: '12:30', disciplineId: 'd-mc' },
-      { id: 'h-om-qui', day: 4, start: '14:00', end: '17:00', disciplineId: 'd-om' },
-      { id: 'h-emp-sex', day: 5, start: '09:30', end: '12:30', disciplineId: 'd-emp3' },
-      { id: 'h-tes-sex', day: 5, start: '14:00', end: '17:00', disciplineId: 'd-tes' },
       { id: 'h-expl-ter', day: 2, start: '18:00', end: '19:00', disciplineId: '', title: 'Explicações de Matemática' },
       { id: 'h-expl-qua', day: 3, start: '16:00', end: '17:00', disciplineId: '', title: 'Explicações de Matemática' },
       { id: 'h-expl-qui', day: 4, start: '18:00', end: '19:00', disciplineId: '', title: 'Explicações de Matemática' }
@@ -147,6 +116,21 @@ function normalizeState(s) {
   st.disciplines.forEach(d => { if (!Array.isArray(d.components)) d.components = []; });
   st.tasks = st.tasks.map(normalizeTask).filter(Boolean);
   st.schedule = st.schedule.map(cleanSched).filter(Boolean);
+  if (!st.subjectsV2) {
+    // troca as disciplinas pelas do 2º semestre e limpa o calendário (uma única vez); guarda uma cópia
+    try { localStorage.setItem(STORAGE_KEY + '-backup-disciplinas', JSON.stringify(st)); } catch (e) {}
+    const old = new Set(st.disciplines.map(d => d.id));
+    st.disciplines = newSubjects();
+    st.grades = st.grades.filter(g => !old.has(g.disciplineId));
+    st.links = st.links.filter(l => !old.has(l.disciplineId));
+    st.schedule = st.schedule.filter(x => !old.has(x.disciplineId));
+    st.tasks = st.tasks.filter(t => !(t.start && t.end)); // tarefas com início e fim aparecem no calendário
+    st.tasks.forEach(t => { if (old.has(t.disciplineId)) t.disciplineId = ''; });
+    st.events = [];
+    if (!st.semesters.s2) st.semesters.s2 = { name: '2º Semestre', start: '2027-02-01', end: '2027-06-26' };
+    st.currentSemester = 's2';
+    st.subjectsV2 = true;
+  }
   if (!st.semesters[st.currentSemester]) st.currentSemester = Object.keys(st.semesters)[0];
   if (!Number.isFinite(st.updatedAt)) st.updatedAt = 0;
   return st;
