@@ -410,14 +410,14 @@ dialog::backdrop { background: rgba(2, 6, 23, .55); }
 .sched-card { padding: 12px; }
 .sched-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .week-grid {
-  --wg-bg: #f1f1f1; --wg-cell: #ffffff; --wg-text: #333;
+  --wg-bg: #f1f1f1; --wg-cell: #ffffff; --wg-text: #333; --wg-head: #64788f;
   display: grid; grid-template-columns: 58px repeat(7, minmax(84px, 1fr));
   gap: 3px; min-width: 660px; padding: 10px; border-radius: 6px;
   background: var(--wg-bg); font-family: Georgia, "Times New Roman", serif; color: var(--wg-text);
 }
-html[data-theme="dark"] .week-grid { --wg-bg: #1a2036; --wg-cell: #232b45; --wg-text: #e6eaf6; }
-.wg-corner { background: #d6929a; }
-.wg-day, .wg-hour { background: var(--h); color: #fff; display: grid; place-items: center; }
+html[data-theme="dark"] .week-grid { --wg-bg: #1a2036; --wg-cell: #232b45; --wg-text: #e6eaf6; --wg-head: #4d6078; }
+.wg-corner { background: var(--wg-head); }
+.wg-day, .wg-hour { background: var(--wg-head); color: #fff; display: grid; place-items: center; }
 .wg-day { border: 0; font: inherit; font-size: .78rem; letter-spacing: .02em; cursor: pointer; }
 .wg-day.is-sel { outline: 3px solid var(--wg-text); outline-offset: -3px; }
 .wg-day.is-today::after { content: "hoje"; display: block; font-size: .6rem; opacity: .85; }
