@@ -426,11 +426,11 @@ html[data-theme="dark"] .week-grid { --wg-bg: #1a2036; --wg-cell: #232b45; --wg-
 .wg-cell { background: var(--wg-cell); }
 .wg-block {
   position: relative; z-index: 1; margin: 0; padding: 4px; border: 0; cursor: pointer;
-  background: var(--wg-cell); color: var(--wg-text); font: inherit;
+  background: color-mix(in srgb, var(--c) 28%, var(--wg-cell)); color: var(--wg-text); font: inherit;
   display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
   box-shadow: inset 0 3px 0 var(--c); overflow: hidden;
 }
-.wg-block:hover { background: color-mix(in srgb, var(--c) 12%, var(--wg-cell)); }
+.wg-block:hover { background: color-mix(in srgb, var(--c) 40%, var(--wg-cell)); }
 .wg-time { font-size: .7rem; }
 .wg-name { font-size: .74rem; text-transform: uppercase; line-height: 1.2; overflow-wrap: anywhere; }
 .wg-corner, .wg-hour { position: sticky; left: 0; z-index: 2; }
