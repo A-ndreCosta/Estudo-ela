@@ -687,6 +687,10 @@ const eventDateTime = ev => {
   return new Date(y, m - 1, d, hh, mm);
 };
 const discColor = id => { const d = findDisc(id); return d && isHex(d.color) ? d.color : 'var(--muted)'; };
+// cores suaves para o horário e o calendário (a cor da disciplina guardada não muda)
+const softColor = c => `color-mix(in srgb, ${c} 50%, #94a3b8)`;
+const eventColor = id => { const d = findDisc(id); return d && isHex(d.color) ? softColor(d.color) : 'var(--muted)'; };
+const schedColor = id => (findDisc(id) ? eventColor(id) : softColor('#0ea5e9')); // sem disciplina (ex.: explicações): azul suave
 const discName = id => { const d = findDisc(id); return d ? d.name : ''; };
 const EVENT_TYPES = ['teste', 'ficha', 'tarefa'];
 const typeLabel = t => ({ ficha: 'Ficha', tarefa: 'Tarefa' }[t] || 'Teste');
@@ -776,7 +780,7 @@ function goToDate(iso) {
   calSelected = iso; calYear = d.getFullYear(); calMonth = d.getMonth();
 }
 
-const taskColor = t => (t.disciplineId ? discColor(t.disciplineId) : 'var(--muted)');
+const taskColor = t => (t.disciplineId ? eventColor(t.disciplineId) : 'var(--muted)');
 
 // tarefas com início e fim, por dia (as "Sem prazo" e as de um só dia não vão para o calendário)
 function rangeTasksByDate() {
@@ -813,15 +817,15 @@ function renderCalendar() {
       <button type="button" class="cal-cell${d.getMonth() !== calMonth ? ' other' : ''}${iso === today ? ' today' : ''}${iso === calSelected ? ' selected' : ''}"
               data-date="${iso}" aria-label="${esc(longDate(iso))}${total ? `, ${total} item(ns)` : ''}">
         <span class="cal-num">${d.getDate()}</span>
-        <span class="cal-dots">${evs.slice(0, 4).map(ev => `<span class="cal-dot ${ev.type}" style="--c:${discColor(ev.disciplineId)}"></span>`).join('')}${tks.slice(0, Math.max(0, 4 - evs.length)).map(t => `<span class="cal-dot ctask" style="--c:${taskColor(t)}"></span>`).join('')}</span>
-        ${evs.slice(0, 3).map(ev => `<span class="cal-chip ${ev.type}${ev.done ? ' done' : ''}" style="--c:${discColor(ev.disciplineId)}">${esc(ev.time ? ev.time + ' ' : '')}${esc(ev.title)}</span>`).join('')}${tks.slice(0, Math.max(0, 3 - evs.length)).map(taskChip).join('')}
+        <span class="cal-dots">${evs.slice(0, 4).map(ev => `<span class="cal-dot ${ev.type}" style="--c:${eventColor(ev.disciplineId)}"></span>`).join('')}${tks.slice(0, Math.max(0, 4 - evs.length)).map(t => `<span class="cal-dot ctask" style="--c:${taskColor(t)}"></span>`).join('')}</span>
+        ${evs.slice(0, 3).map(ev => `<span class="cal-chip ${ev.type}${ev.done ? ' done' : ''}" style="--c:${eventColor(ev.disciplineId)}">${esc(ev.time ? ev.time + ' ' : '')}${esc(ev.title)}</span>`).join('')}${tks.slice(0, Math.max(0, 3 - evs.length)).map(taskChip).join('')}
         ${total > 3 ? `<span class="cal-chip-more">+${total - 3}</span>` : ''}
       </button>`;
   }
   $('#cal-grid').innerHTML = html;
 
   $('#cal-legend').innerHTML = semDisciplines()
-    .map(d => `<span><i class="dot" style="--c:${isHex(d.color) ? d.color : DEFAULT_COLOR}"></i>${esc(d.name)}</span>`).join('');
+    .map(d => `<span><i class="dot" style="--c:${softColor(isHex(d.color) ? d.color : DEFAULT_COLOR)}"></i>${esc(d.name)}</span>`).join('');
 
   // eventos e tarefas do dia selecionado
   $('#cal-selected-title').textContent = `Eventos · ${longDate(calSelected)}`;
@@ -829,7 +833,7 @@ function renderCalendar() {
   const dayTasks = tByDate[calSelected] || [];
   $('#cal-day-events').innerHTML = (dayEvs.length || dayTasks.length)
     ? dayEvs.map(ev => `
-    <li class="event-item${ev.done ? ' is-done' : ''}" style="--c:${discColor(ev.disciplineId)}">
+    <li class="event-item${ev.done ? ' is-done' : ''}" style="--c:${eventColor(ev.disciplineId)}">
       <input type="checkbox" data-action="toggle-event" data-id="${esc(ev.id)}"${ev.done ? ' checked' : ''} aria-label="Concluído: ${esc(ev.title)}">
       <div class="grow">
         <div class="title">${esc(ev.title)}</div>
@@ -1185,7 +1189,7 @@ function renderSchedule() {
     for (let c = 2; c <= 8; c++) html += `<div class="wg-cell" style="grid-row:${r} / span 2;grid-column:${c}"></div>`;
   }
   items.filter(s => toMin(s.end) > first * 60).forEach(s => {
-    html += `<button type="button" class="wg-block" data-day="${s.day}" style="grid-row:${row(s.start)} / ${row(s.end)};grid-column:${s.day + 1};--c:${discColor(s.disciplineId)}" title="${esc(schedLabel(s))} · ${esc(s.start)}–${esc(s.end)}">
+    html += `<button type="button" class="wg-block" data-day="${s.day}" style="grid-row:${row(s.start)} / ${row(s.end)};grid-column:${s.day + 1};--c:${schedColor(s.disciplineId)}" title="${esc(schedLabel(s))} · ${esc(s.start)}–${esc(s.end)}">
         <span class="wg-time">${esc(hhmm(s.start))} / ${esc(hhmm(s.end))}</span>
         <span class="wg-name">${esc(schedLabel(s))}</span>
       </button>`;
@@ -1199,7 +1203,7 @@ function renderSchedule() {
   $('#sched-day-title').textContent = WEEKDAYS[schedDay - 1] + (schedDay === today ? ' · hoje' : '');
   $('#sched-day-sub').textContent = 'Toca num dia ou numa aula do horário para a editar aqui.';
   $('#schedule-list').innerHTML = `<ul class="list">${dayList.length ? dayList.map(s => `
-        <li class="sched-item" style="--c:${discColor(s.disciplineId)}">
+        <li class="sched-item" style="--c:${schedColor(s.disciplineId)}">
           <div class="grow">${esc(schedLabel(s))}</div>
           <div class="sched-times">
             <input type="time" class="sched-time" data-id="${esc(s.id)}" data-field="start" value="${esc(s.start)}" aria-label="Início: ${esc(schedLabel(s))}">
