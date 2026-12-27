@@ -1152,8 +1152,6 @@ const todayWeekday = () => ((new Date().getDay() + 6) % 7) + 1; // 1 = segunda �
 const schedLabel = s => s.title || discName(s.disciplineId) || 'Sem nome';
 
 // horário semanal em grelha (estilo tabela: dias em colunas, horas em linhas)
-const HOUR_COLORS = ['#7f9cbf', '#b94a59', '#c9a94e', '#557a5c', '#d6929a'];
-const DAY_COLORS = ['#557a5c', '#c9a94e', '#b94a59', '#7f9cbf', '#d6929a', '#557a5c', '#c9a94e'];
 const DAY_SHORT = ['SEGUNDA', 'TERÇA', 'QUARTA', 'QUINTA', 'SEXTA', 'SÁBADO', 'DOMINGO'];
 const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 const hhmm = t => t.replace(/^0/, '');
@@ -1179,11 +1177,11 @@ function renderSchedule() {
 
   let html = `<div class="wg-corner" style="grid-row:1;grid-column:1"></div>`;
   DAY_SHORT.forEach((d, i) => {
-    html += `<button type="button" class="wg-day${i + 1 === today ? ' is-today' : ''}${i + 1 === schedDay ? ' is-sel' : ''}" data-day="${i + 1}" style="grid-row:1;grid-column:${i + 2};--h:${DAY_COLORS[i]}">${d}</button>`;
+    html += `<button type="button" class="wg-day${i + 1 === today ? ' is-today' : ''}${i + 1 === schedDay ? ' is-sel' : ''}" data-day="${i + 1}" style="grid-row:1;grid-column:${i + 2}">${d}</button>`;
   });
   for (let h = first; h < last; h++) {
     const r = (h - first) * 2 + 2;
-    html += `<div class="wg-hour" style="grid-row:${r} / span 2;grid-column:1;--h:${HOUR_COLORS[(h - first) % HOUR_COLORS.length]}">${h}:00</div>`;
+    html += `<div class="wg-hour" style="grid-row:${r} / span 2;grid-column:1">${h}:00</div>`;
     for (let c = 2; c <= 8; c++) html += `<div class="wg-cell" style="grid-row:${r} / span 2;grid-column:${c}"></div>`;
   }
   items.filter(s => toMin(s.end) > first * 60).forEach(s => {
